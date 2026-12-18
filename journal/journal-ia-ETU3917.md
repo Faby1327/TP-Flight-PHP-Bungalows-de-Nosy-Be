@@ -22,6 +22,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 2 | 13h05 | claude | corrige  route pour tester la disponibilité depuis le formulaire | Gardée, à relire | Route POST `/devis` ajoutée; vérifie les dates et le bungalow puis appelle `Disponibilite` | Essais HTTP avec `curl` : période libre, conflit de réservation, fermeture et date invalide; syntaxe PHP vérifiée | `06991af` |
 | 3 | 14h17 | gemini |   préparer des données de test  dans `Remise.php` | Gardée, à relire | Ajout du calcul du pourcentage selon le nombre de nuits et du montant arrondi; tests de seuils et d'arrondi dans `tests/remise.php` | `php tests/remise.php` : 6 cas réussis |  |
 
+
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :

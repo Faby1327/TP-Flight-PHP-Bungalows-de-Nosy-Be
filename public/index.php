@@ -9,6 +9,7 @@ use Bungalows\Dates;
 use Bungalows\ValidationDemande;
 use Bungalows\Disponibilite;
 use Bungalows\PrixNuits;
+use Bungalows\Remise;
 use Bungalows\SejourMinimal;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -107,11 +108,45 @@ Flight::route('POST /devis', function (): void {
             $d['arrivee'],
             $d['depart']
         );
+        $nombreNuits = count($tarification['detail']);
+        $hauteSaison = false;
+        foreach ($tarification['detail'] as [$nuit]) {
+            if (PrixNuits::estHauteSaison($nuit)) {
+                $hauteSaison = true;
+                break;
+            }
+        }
 
-        $resultat['lignes'] = [['Demande', 'acceptable'], ['Disponibilité', 'disponible']];
-        $resultat['lignes'][] = ['Nombre de nuits', count($tarification['detail']) . ' nuits'];
-        $resultat['lignes'][] = ['Sous-total', $tarification['sous_total']];
+        $remise = Remise::meilleureRemise(
+            $db,
+            $tarification['sous_total'],
+            $nombreNuits,
+            $d['email'],
+            $jour,
+            $hauteSaison
+        );
+        $net = $tarification['sous_total'] - $remise['montant'];
+        $taxe = Remise::calculerTaxe($d['adultes'], $nombreNuits);
+        $total = $net + $taxe;
+        $acompte = Remise::calculerAcompte($net, $d['arrivee'], $jour);
+
+        $resultat['lignes'] = [
+            ['Demande', 'acceptable'],
+            ['Disponibilité', 'disponible'],
+            ['Nombre de nuits', $nombreNuits . ' nuits'],
+            ['Sous-total', $tarification['sous_total']],
+            [
+                'Remise (' . ($remise['type'] === 'aucune' ? 'aucune' : str_replace('_', ' ', $remise['type']))
+                    . ', ' . $remise['pourcentage'] . ' %)',
+                $remise['montant'],
+            ],
+            ['Net après remise', $net],
+            ['Taxe de séjour (à payer sur place)', $taxe],
+            ['Total', $total],
+            ['Acompte à verser en ligne', $acompte],
+        ];
         $resultat['detail'] = $tarification['detail'];
+        $resultat['reservable'] = true;
     }
 
     page([
