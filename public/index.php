@@ -12,6 +12,7 @@ use Bungalows\Disponibilite;
 use Bungalows\PrixNuits;
 use Bungalows\Remise;
 use Bungalows\SejourMinimal;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -182,7 +183,18 @@ Flight::route('POST /annuler/@id', function (string $id): void {
     ]);
 });
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
+Flight::route('POST /reserver', function (): void {
+    $d = demande();
+    $jour = jourDuFormulaire();
+    $resultat = (new Reservation(Base::ouvrir()))->reserver($d, $jour);
+    page([
+        'jour' => $jour,
+        'saisie' => $d,
+        'message' => ['type' => $resultat['ok'] ? 'ok' : 'erreur', 'texte' => $resultat['message']],
+        'resultat' => $resultat['erreurs'] === [] ? null : [
+            'erreurs' => $resultat['erreurs'], 'lignes' => [], 'detail' => [], 'reservable' => false,
+        ],
+    ]);
+});
 
 Flight::start();
