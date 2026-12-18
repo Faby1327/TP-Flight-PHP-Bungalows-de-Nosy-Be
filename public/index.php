@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\ValidationDemande;
+use Bungalows\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -72,6 +73,18 @@ Flight::route('POST /devis', function (): void {
         $bungalow
     );
 
+    if ($erreurs === []) {
+        $disponible = (new Disponibilite($db))->estDisponible(
+            $d['id_bungalow'],
+            $d['arrivee'],
+            $d['depart']
+        );
+
+        if (!$disponible) {
+            $erreurs[] = 'bungalow déjà réservé ou fermé pour ces dates';
+        }
+    }
+
     $resultat = [
         'erreurs' => $erreurs,
         'lignes' => [],
@@ -80,7 +93,7 @@ Flight::route('POST /devis', function (): void {
     ];
 
     if ($erreurs === []) {
-        $resultat['lignes'] = [['Demande', 'acceptable']];
+        $resultat['lignes'] = [['Demande', 'acceptable'], ['Disponibilité', 'disponible']];
     }
 
     page([
