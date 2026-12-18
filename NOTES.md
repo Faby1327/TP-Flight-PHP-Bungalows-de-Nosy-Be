@@ -76,3 +76,27 @@ Le format de l'exercice devait aussi montrer le calcul des places occupées par 
 La règle exige d'arrondir leur demi-place à l'entier supérieur.
 Le message a été rendu explicite, par exemple `2 + 1 = 3 places pour 2`.
 Le cas Ylang avec 2 adultes et 1 enfant confirme le refus attendu.
+
+## Bonus B : déclencheur SQLite
+
+Le fichier `bonus-declencheur.sql` crée un déclencheur `BEFORE INSERT` sur `reservation`. Il refuse une nouvelle ligne `CONFIRMEE` si une réservation déjà `CONFIRMEE` du même bungalow partage au moins une nuit. Les bornes sont semi-ouvertes : le départ et l'arrivée le même jour restent compatibles. Les réservations annulées ne bloquent pas.
+
+Exemple de preuve avec deux insertions directes, après avoir chargé `schema.sql`, `seed.sql` et `bonus-declencheur.sql` dans la base :
+
+```sql
+-- Période libre : cette insertion est acceptée.
+INSERT INTO reservation
+  (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, statut, net, taxe, verse, cree_le)
+VALUES
+  (1, 'Test libre', 'libre@exemple.mg', '2027-01-17', '2027-01-19', 2, 0, 'CONFIRMEE', 100000, 0, 30000, '2026-12-18');
+
+-- Chevauche la réservation de Rakoto du 10 au 14 janvier : erreur CHEVAUCHEMENT.
+INSERT INTO reservation
+  (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, statut, net, taxe, verse, cree_le)
+VALUES
+  (1, 'Test conflit', 'conflit@exemple.mg', '2027-01-12', '2027-01-13', 2, 0, 'CONFIRMEE', 100000, 0, 30000, '2026-12-18');
+```
+
+Vérification effectuée dans une base SQLite en mémoire : la première insertion passe et la seconde lève `CHEVAUCHEMENT`.
+
+**Question bonus.** Non, le déclencheur ne rend pas `BEGIN IMMEDIATE` inutile. Le déclencheur protège la base au moment de l'insertion, y compris contre un `INSERT` externe qui ne passe pas par l'application. `BEGIN IMMEDIATE` garde le contrôle de disponibilité et l'insertion de la route dans la même transaction; le service peut donc refuser proprement avant l'insertion et ne pas baser sa décision sur une disponibilité devenue périmée. Les deux mécanismes se complètent.
