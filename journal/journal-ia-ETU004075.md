@@ -10,8 +10,8 @@
 |---|---|---|---|---|---|---|---|
 | 1 | 18/12/2026 | Assistant IA (Copilot SDK dans VS Code) | Explications et aide au démarrage des contrôles R1, R3 et R4 dans `/devis`. | Explications et proposition de code gardées après vérification. | Classe `ValidationDemande` et route ajoutées. | Tests POST : dates, adultes, capacité et durée maximale; syntaxe PHP valide. | `95f1327` |
 | 2 | 18/12/2026 | Assistant IA (Copilot SDK dans VS Code) | Explications et aide pour les calculs saison/week-end (R5-R6). | Règles et code proposés gardés après vérification des exemples. | Classe `PrixNuits`; détail nuit par nuit et sous-total affichés. | 4–7 février : 612 000 Ar; 5 février : 216 000 Ar; 16 juillet : 324 000 Ar. | `7a3b64f` |
-| 3 | 18/12/2026 | Assistant IA (Copilot SDK dans VS Code) | Explications et aide sur la durée minimale (R7). | Règle et code proposés gardés après vérification. | Contrôle du minimum ajouté dans `/devis`. | 24–27 décembre refusé; 14–16 juillet refusé; 20–23 décembre accepté. | À renseigner après commit |
-| 4 | 18/12/2026 | Assistant IA (Copilot SDK dans VS Code) | Explication de l’écart entre le devis attendu et les montants affichés. | Montants expliqués par le bungalow sélectionné; défaut d’unité corrigé. | Nombre de nuits affiché en « nuits », pas en ariary. | Ylang : 408 000 Ar; Vanille : 612 000 Ar; « 3 nuits » affiché correctement. | À renseigner après commit |
+| 3 | 18/12/2026 | Assistant IA (Copilot SDK dans VS Code) | Explications et aide sur la durée minimale (R7). | Règle et code proposés gardés après vérification. | Contrôle du minimum ajouté dans `/devis`. | 24–27 décembre refusé; 14–16 juillet refusé; 20–23 décembre accepté. | fd0e12b |
+| 4 | 18/12/2026 | Assistant IA (Copilot SDK dans VS Code) | Explication de l’écart entre le devis attendu et les montants affichés. | Montants expliqués par le bungalow sélectionné; défaut d’unité corrigé. | Nombre de nuits affiché en « nuits », pas en ariary. | Ylang : 408 000 Ar; Vanille : 612 000 Ar; « 3 nuits » affiché correctement. | fd0e12b |
 
 ## Bilan personnel (à compléter par l'étudiant)
 
