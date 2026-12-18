@@ -9,7 +9,8 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12/2026, heure non relevée | 1 | Ajout des validations R1, R3 et R4 | `95f1327` | Date invalide; Ylang 2 adultes + 1 enfant refusé; Vanille 2 adultes + 4 enfants accepté; séjour de plus de 30 nuits refusé | Route `/devis` et classe `ValidationDemande`. |
-| 2 | 18/12/2026, 14:21 | 2 | Calcul des prix nuit par nuit (R5-R6) | À renseigner après commit | Vanille, 4–7 février 2027 : 612 000 Ar; nuit du 16 juillet : 324 000 Ar | R7 (durée minimale) est réservé à la seconde étape. |
+| 2 | 18/12/2026, 14:21 | 2 | Calcul des prix nuit par nuit (R5-R6) | `7a3b64f` | Vanille, 4–7 février 2027 : 612 000 Ar; nuit du 16 juillet : 324 000 Ar | Route `/devis` et classe `PrixNuits`. |
+| 3 | 18/12/2026, 14:27 | 2 | Contrôle de durée minimale (R7) | À renseigner après commit | Noël : minimum 5 nuits; haute saison : minimum 3; saison basse : minimum 1 | Vérifications des cas du sujet et des seuils. |
 
 ## Relectures croisées
 

@@ -42,6 +42,15 @@ final class PrixNuits
         ];
     }
 
+    public static function estHauteSaison(string $date): bool
+    {
+        if (Dates::lire($date) === null) {
+            throw new InvalidArgumentException('La date doit être valide.');
+        }
+
+        return self::coefficientSaison(substr($date, 5)) === 150;
+    }
+
     private static function coefficientSaison(string $moisJour): int
     {
         if (
