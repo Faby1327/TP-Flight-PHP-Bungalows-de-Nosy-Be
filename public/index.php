@@ -5,8 +5,11 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\ValidationDemande;
 use Bungalows\Disponibilite;
+use Bungalows\PrixNuits;
+use Bungalows\SejourMinimal;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -74,6 +77,12 @@ Flight::route('POST /devis', function (): void {
     );
 
     if ($erreurs === []) {
+        $nuitsMinimales = SejourMinimal::nuitsMinimales($d['arrivee'], $d['depart']);
+        $nombreNuits = Dates::ecartJours($d['arrivee'], $d['depart']);
+        if ($nombreNuits < $nuitsMinimales) {
+            $erreurs[] = "séjour trop court (minimum : {$nuitsMinimales} nuits)";
+        }
+
         $disponible = (new Disponibilite($db))->estDisponible(
             $d['id_bungalow'],
             $d['arrivee'],
@@ -93,7 +102,16 @@ Flight::route('POST /devis', function (): void {
     ];
 
     if ($erreurs === []) {
+        $tarification = PrixNuits::calculer(
+            (int) $bungalow['prix_base'],
+            $d['arrivee'],
+            $d['depart']
+        );
+
         $resultat['lignes'] = [['Demande', 'acceptable'], ['Disponibilité', 'disponible']];
+        $resultat['lignes'][] = ['Nombre de nuits', count($tarification['detail']) . ' nuits'];
+        $resultat['lignes'][] = ['Sous-total', $tarification['sous_total']];
+        $resultat['detail'] = $tarification['detail'];
     }
 
     page([

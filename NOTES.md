@@ -8,7 +8,7 @@
 | Niveau | Personne A | Personne B |
 |---|---|---|
 | 1 | HERITIANA Liantsoa Fabrice : validation de la demande (R1, R3, R4) | RAMAHARO Nomenjanahary Sandanirainy : disponibilité (R2) |
-| 2 | | |
+| 2 | HERITIANA Liantsoa Fabrice : saisons, majoration week-end et durée minimale (R5 à R7) | RAMAHARO Nomenjanahary Sandanirainy : remises, taxe et acompte (R8 à R12) |
 | 3 | | |
 
 ## Architecture choisie
@@ -18,8 +18,10 @@
 | `Bungalows\Base` | Ouvre la base SQLite et initialise le schéma et les données de démonstration. |
 | `Bungalows\Dates` | Valide et manipule les dates et calcule les nuits d'un séjour. |
 | `Bungalows\ValidationDemande` | Vérifie l'existence du bungalow et les règles R1, R3 et R4 avant la disponibilité. |
+| `Bungalows\PrixNuits` | Calcule le prix nuit par nuit selon la saison et le week-end, puis le sous-total (R5-R6). |
+| `Bungalows\SejourMinimal` | Détermine le nombre minimal de nuits selon les nuits de fête et de haute saison (R7). |
 
-La route `POST /devis` dans `public/index.php` récupère la demande, charge le bungalow, appelle la validation et transmet les erreurs ou le résultat à la vue. La disponibilité R2 est la partie de la Personne B.
+La route `POST /devis` dans `public/index.php` récupère la demande, charge le bungalow, appelle la validation, contrôle la durée minimale et la disponibilité, puis calcule les prix et transmet le résultat à la vue. La disponibilité R2 et les remises, taxes et acompte du niveau 2 sont la partie de la Personne B.
 
 ## Cas limites repérés (au moins 5)
 
@@ -34,6 +36,12 @@ La route `POST /devis` dans `public/index.php` récupère la demande, charge le 
 | 7 | R4 | Aucun adulte | Refuser même si le nombre de personnes respecte la capacité. | POST `/devis` avec 0 adulte et 1 enfant : « au moins un adulte ». |
 | 8 | R1 | Arrivée la veille du jour simulé | Refuser comme arrivée dans le passé. | POST `/devis` avec arrivée `2026-12-17`, jour `2026-12-18` : « arrivée dans le passé ». |
 | 9 | R1 | Date invalide et autres erreurs simultanées | N'afficher que l'erreur de date invalide. | POST `/devis` avec date impossible : seul « date invalide » est rendu. |
+| 10 | R5-R6 | Nuit de vendredi en basse saison | Appliquer uniquement la majoration week-end de 20 %. | Vanille, nuit du 5 février 2027 : 216 000 Ar. |
+| 11 | R5-R6 | Nuit de vendredi en haute saison | Multiplier les coefficients haute saison et week-end. | Vanille, nuit du 16 juillet 2027 : 324 000 Ar. |
+| 12 | R5-R6 | Séjour de jeudi à dimanche | Compter arrivée incluse, départ exclu et sommer chaque prix de nuit. | Vanille, 4 au 7 février 2027 : 3 nuits, sous-total 612 000 Ar. |
+| 13 | R7 | Séjour de 3 nuits incluant le 24 décembre | Refuser : minimum 5 nuits si une nuit est entre le 24 décembre et le 1er janvier inclus. | Vanille, 24–27 décembre 2027 : refus « minimum : 5 nuits ». |
+| 14 | R7 | Séjour de 2 nuits incluant le 15 juillet | Refuser : minimum 3 nuits si au moins une nuit est de haute saison. | Vanille, 14–16 juillet 2027 : refus « minimum : 3 nuits ». |
+| 15 | R7 | Séjour de 3 nuits en haute saison, hors période festive | Accepter au regard de la durée minimale. | Vanille, 20–23 décembre 2027 : 3 nuits, minimum 3. |
 
 ## Table de décision de l'annulation
 
