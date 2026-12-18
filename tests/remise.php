@@ -42,6 +42,22 @@ $tests = [
         Remise::meilleureRemise($db, 936_000, 5, 'faly@exemple.mg', '2026-12-18', true),
         ['type' => 'aucune', 'pourcentage' => 0, 'montant' => 0],
     ],
+    'acompte de 30 % arrondi au millier supérieur' => [
+        Remise::calculerAcompte(612_000, '2027-02-04', '2026-12-18'),
+        184_000,
+    ],
+    'acompte demandé en entier à six jours de l’arrivée' => [
+        Remise::calculerAcompte(2_340_000, '2027-03-04', '2027-02-26'),
+        2_340_000,
+    ],
+    'acompte normal dès sept jours avant l’arrivée' => [
+        Remise::calculerAcompte(2_340_000, '2027-03-05', '2027-02-26'),
+        702_000,
+    ],
+    'acompte arrondi limité au net' => [
+        Remise::calculerAcompte(1, '2027-04-01', '2027-02-26'),
+        1,
+    ],
 ];
 
 foreach ($tests as $nom => [$obtenu, $attendu]) {

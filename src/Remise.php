@@ -99,4 +99,26 @@ final class Remise
 
         return 2_000 * $adultes * min($nombreNuits, 7);
     }
+
+    public static function calculerAcompte(int $net, string $arrivee, string $jour): int
+    {
+        if ($net < 0) {
+            throw new InvalidArgumentException('Le net ne peut pas être négatif.');
+        }
+
+        $dateArrivee = Dates::lire($arrivee);
+        $dateJour = Dates::lire($jour);
+        if ($dateArrivee === null || $dateJour === null) {
+            throw new InvalidArgumentException('La date d’arrivée ou la date du jour est invalide.');
+        }
+
+        $joursAvantArrivee = (int) $dateJour->diff($dateArrivee)->format('%r%a');
+        if ($joursAvantArrivee < 7) {
+            return $net;
+        }
+
+        $acompteArrondiAuMillier = intdiv($net * 3 + 9_999, 10_000) * 1_000;
+
+        return min($net, $acompteArrondiAuMillier);
+    }
 }

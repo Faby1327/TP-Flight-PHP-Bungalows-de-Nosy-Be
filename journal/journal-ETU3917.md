@@ -20,7 +20,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | 18/12/2026 12h49 | 1 | Contrôle de disponibilité (R2) | `909fcab` | Chevauchement, arrivée le jour d'un départ, fermeture, réservation annulée et exclusion d'une réservation |  |
 | 2 | 18/12/2026 13h05 | 1 | Route de test de disponibilité | `06991af` | `curl` : période libre, réservation en conflit, fermeture et date invalide | Route de test R2; fusionner avec les validations de la personne A |
 | 3 | 18/12/2026 14h17 | 2 | Remise de longue durée (R8, R10) | `7f4898d` | 6 tests : seuils de nuits et arrondi du montant | À intégrer au calcul complet du devis |
-| 4 | 18/12/2026 14h26 | 2 | Remises complètes et taxe (R8–R11) | À renseigner après le commit | Remises durée/fidélité, comptage des séjours terminés, priorité en cas d’égalité, fidélité exclue en haute saison et taxe plafonnée à 7 nuits | Testé avec `php tests/remise.php`; acompte R12 reste à faire |
+| 4 | 18/12/2026 14h26 | 2 | Remises, taxe et acompte (R8–R12) | À renseigner après le commit | Remises durée/fidélité, comptage des séjours terminés, priorité en cas d’égalité, taxe plafonnée à 7 nuits et acompte à 6/7 jours | Testé avec `php tests/remise.php` |
 
 ## Relectures croisées
 
@@ -36,6 +36,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | `0a0ab2a`|
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
