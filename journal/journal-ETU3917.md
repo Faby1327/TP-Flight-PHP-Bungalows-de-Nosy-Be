@@ -21,6 +21,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12/2026 13h05 | 1 | Route de test de disponibilité | `06991af` | `curl` : période libre, réservation en conflit, fermeture et date invalide | Route de test R2; fusionner avec les validations de la personne A |
 | 3 | 18/12/2026 14h17 | 2 | Remise de longue durée (R8, R10) | `7f4898d` | 6 tests : seuils de nuits et arrondi du montant | À intégrer au calcul complet du devis |
 | 4 | 18/12/2026 14h26 | 2 | Remises, taxe et acompte (R8–R12) | `009a3e7` | Remises durée/fidélité, comptage des séjours terminés, priorité en cas d’égalité, taxe plafonnée à 7 nuits et acompte à 6/7 jours | Testé avec `php tests/remise.php` |
+| 5 | 18/12/2026 16h07 | 3 | Réservation sûre et preuve de concurrence (R9, R15) | À renseigner après le commit | `php concurrence.php` : 2 réservations passent sans verrou; sous `BEGIN IMMEDIATE`, la seconde est refusée et une réservation confirmée bloque ensuite le doublon | Service avec `BEGIN IMMEDIATE`, validation, calcul du devis et disponibilité dans la transaction |
 
 ## Relectures croisées
 
@@ -37,5 +38,5 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | `0a0ab2a`|
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | `4258491`|
 | 3 | `niveau-3` | |
