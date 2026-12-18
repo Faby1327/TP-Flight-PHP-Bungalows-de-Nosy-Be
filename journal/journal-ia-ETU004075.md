@@ -12,6 +12,7 @@
 | 2 | 18/12/2026 | Assistant IA (Copilot SDK dans VS Code) | Explications et aide pour les calculs saison/week-end (R5-R6). | Règles et code proposés gardés après vérification des exemples. | Classe `PrixNuits`; détail nuit par nuit et sous-total affichés. | 4–7 février : 612 000 Ar; 5 février : 216 000 Ar; 16 juillet : 324 000 Ar. | `7a3b64f` |
 | 3 | 18/12/2026 | Assistant IA (Copilot SDK dans VS Code) | Explications et aide sur la durée minimale (R7). | Règle et code proposés gardés après vérification. | Contrôle du minimum ajouté dans `/devis`. | 24–27 décembre refusé; 14–16 juillet refusé; 20–23 décembre accepté. | fd0e12b |
 | 4 | 18/12/2026 | Assistant IA (Copilot SDK dans VS Code) | Explication de l’écart entre le devis attendu et les montants affichés. | Montants expliqués par le bungalow sélectionné; défaut d’unité corrigé. | Nombre de nuits affiché en « nuits », pas en ariary. | Ylang : 408 000 Ar; Vanille : 612 000 Ar; « 3 nuits » affiché correctement. | fd0e12b |
+| 5 | 18/12/2026 | Assistant IA (Copilot SDK dans VS Code) | Explications sur les paliers de pénalité et les seuils doublés en haute saison (R13-R14). | Règles appliquées aux exemples de l'énoncé. | Classe `CalculAnnulation` et table de décision des pénalités ajoutées pour cette première étape. | Huit cas hors/haute saison, remboursement, reste dû et arrondi vérifiés en PHP. | À renseigner après commit |
 
 ## Bilan personnel (à compléter par l'étudiant)
 

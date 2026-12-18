@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 | HERITIANA Liantsoa Fabrice : validation de la demande (R1, R3, R4) | RAMAHARO Nomenjanahary Sandanirainy : disponibilité (R2) |
 | 2 | HERITIANA Liantsoa Fabrice : saisons, majoration week-end et durée minimale (R5 à R7) | RAMAHARO Nomenjanahary Sandanirainy : remises, taxe et acompte (R8 à R12) |
-| 3 | | |
+| 3 | HERITIANA Liantsoa Fabrice : annulation et pénalités (R13, R14) | RAMAHARO Nomenjanahary Sandanirainy : réservation sûre et concurrence (R9, R15) |
 
 ## Architecture choisie
 
@@ -20,6 +20,7 @@
 | `Bungalows\ValidationDemande` | Vérifie l'existence du bungalow et les règles R1, R3 et R4 avant la disponibilité. |
 | `Bungalows\PrixNuits` | Calcule le prix nuit par nuit selon la saison et le week-end, puis le sous-total (R5-R6). |
 | `Bungalows\SejourMinimal` | Détermine le nombre minimal de nuits selon les nuits de fête et de haute saison (R7). |
+| `Bungalows\CalculAnnulation` | Calcule les jours avant l’arrivée, le pourcentage de pénalité selon la saison, la pénalité, le remboursement et le reste dû (R13-R14). |
 
 La route `POST /devis` dans `public/index.php` récupère la demande, charge le bungalow, appelle la validation, contrôle la durée minimale et la disponibilité, puis calcule les prix et transmet le résultat à la vue. La disponibilité R2 et les remises, taxes et acompte du niveau 2 sont la partie de la Personne B.
 
@@ -42,12 +43,18 @@ La route `POST /devis` dans `public/index.php` récupère la demande, charge le 
 | 13 | R7 | Séjour de 3 nuits incluant le 24 décembre | Refuser : minimum 5 nuits si une nuit est entre le 24 décembre et le 1er janvier inclus. | Vanille, 24–27 décembre 2027 : refus « minimum : 5 nuits ». |
 | 14 | R7 | Séjour de 2 nuits incluant le 15 juillet | Refuser : minimum 3 nuits si au moins une nuit est de haute saison. | Vanille, 14–16 juillet 2027 : refus « minimum : 3 nuits ». |
 | 15 | R7 | Séjour de 3 nuits en haute saison, hors période festive | Accepter au regard de la durée minimale. | Vanille, 20–23 décembre 2027 : 3 nuits, minimum 3. |
+| 16 | R13 | Annulation 14, 7 ou 5 jours avant une arrivée hors haute saison | Appliquer respectivement 0 %, 30 % ou 70 % du net; calculer remboursement et reste dû. | Cas Rakoto de l'énoncé : pénalités 0, 136 800 et 319 200 Ar. |
+| 17 | R14 | Arrivée en haute saison, annulation 28, 13, 4 ou 3 jours avant | Appliquer respectivement 0 %, 70 %, 70 % ou 100 %; les seuils sont doublés. | Cas d'une arrivée le 10 août : montants de l'énoncé vérifiés, dont 1 020 600 Ar à 13 et 4 jours. |
+| 18 | R13 | Annulation le jour de l'arrivée | Considérer 0 jour avant et appliquer 100 %. | Calcul : net 456 000 Ar, versé 137 000 Ar, reste dû 319 000 Ar. |
 
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
 |---|---|---|
-| À compléter au niveau 3 selon R13 et R14. | | |
+| 14 jours ou plus (28 ou plus en haute saison) | 0 % | 0 % |
+| 7 à 13 jours (14 à 27 en haute saison) | 30 % | 30 % |
+| 2 à 6 jours (4 à 13 en haute saison) | 70 % | 70 % |
+| 0 à 1 jour, ou arrivée dépassée (0 à 3 en haute saison) | 100 % | 100 % |
 
 ## Réponses aux questions
 
