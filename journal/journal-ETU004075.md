@@ -1,0 +1,23 @@
+# Journal de bord individuel
+
+**Nom et prénom :** HERITIANA Liantsoa Fabrice
+**Numéro étudiant :** ETU004075
+**Binôme avec :** RAMAHARO Nomenjanahary Sandanirainy (ETU003917)
+
+## Journal
+
+| N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
+|---|---|---|---|---|---|---|
+| 1 | 18/12/2026, heure non relevée | 1 | Ajout des validations R1, R3 et R4 | `95f1327` | Date invalide; Ylang 2 adultes + 1 enfant refusé; Vanille 2 adultes + 4 enfants accepté; séjour de plus de 30 nuits refusé | Route `/devis` et classe `ValidationDemande`. |
+
+## Relectures croisées
+
+| Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
+|---|---|---|---|
+| 1 | À compléter après relecture du travail de la Personne B. | | |
+
+## Étiquettes de fin de niveau posées par moi
+
+| Niveau | Étiquette Git | Hash |
+|---|---|---|
+| 1 | `niveau-1` | À compléter à la fin du niveau. |
