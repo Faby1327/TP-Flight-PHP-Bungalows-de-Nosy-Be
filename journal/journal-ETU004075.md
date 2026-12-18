@@ -10,8 +10,9 @@
 |---|---|---|---|---|---|---|
 | 1 | 18/12/2026, heure non relevée | 1 | Ajout des validations R1, R3 et R4 | `95f1327` | Date invalide; Ylang 2 adultes + 1 enfant refusé; Vanille 2 adultes + 4 enfants accepté; séjour de plus de 30 nuits refusé | Route `/devis` et classe `ValidationDemande`. |
 | 2 | 18/12/2026, 14:21 | 2 | Calcul des prix nuit par nuit (R5-R6) | `7a3b64f` | Vanille, 4–7 février 2027 : 612 000 Ar; nuit du 16 juillet : 324 000 Ar | Route `/devis` et classe `PrixNuits`. |
-| 3 | 18/12/2026, 14:27 | 2 | Contrôle de durée minimale (R7) | À renseigner après commit | Noël : minimum 5 nuits; haute saison : minimum 3; saison basse : minimum 1 | Vérifications des cas du sujet et des seuils. |
-| 4 | 18/12/2026, 15:32 | 3 | Calcul des pénalités d'annulation (R13-R14) | À renseigner après commit | Vérification des paliers hors et en haute saison; pénalité, remboursement et reste dû | Première étape : logique de calcul, sans route d’annulation. |
+| 3 | 18/12/2026, 14:27 | 2 | Contrôle de durée minimale (R7) | `fd0e12b` | Noël : minimum 5 nuits; haute saison : minimum 3; saison basse : minimum 1 | Vérifications des cas du sujet et des seuils. |
+| 4 | 18/12/2026, 15:32 | 3 | Calcul des pénalités d'annulation (R13-R14) | `25f2e97` | Vérification des paliers hors et en haute saison; pénalité, remboursement et reste dû | Première étape : logique de calcul, sans route d’annulation. |
+| 5 | 18/12/2026, 15:37 | 3 | Route d'annulation et enregistrement logique | À renseigner après commit | 30 % hors saison et 70 % haute saison; refus des inconnues, doublons, dates invalides et séjour terminé | Mise à jour logique vérifiée en base; champ « Date du jour (simulation) » transmis à la route; message donne pénalité, remboursement et reste dû. |
 
 ## Relectures croisées
 

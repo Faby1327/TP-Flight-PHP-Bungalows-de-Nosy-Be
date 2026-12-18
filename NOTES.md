@@ -21,8 +21,9 @@
 | `Bungalows\PrixNuits` | Calcule le prix nuit par nuit selon la saison et le week-end, puis le sous-total (R5-R6). |
 | `Bungalows\SejourMinimal` | Détermine le nombre minimal de nuits selon les nuits de fête et de haute saison (R7). |
 | `Bungalows\CalculAnnulation` | Calcule les jours avant l’arrivée, le pourcentage de pénalité selon la saison, la pénalité, le remboursement et le reste dû (R13-R14). |
+| `Bungalows\AnnulationReservation` | Vérifie si une réservation peut être annulée et enregistre son annulation sans supprimer sa ligne. |
 
-La route `POST /devis` dans `public/index.php` récupère la demande, charge le bungalow, appelle la validation, contrôle la durée minimale et la disponibilité, puis calcule les prix et transmet le résultat à la vue. La disponibilité R2 et les remises, taxes et acompte du niveau 2 sont la partie de la Personne B.
+La route `POST /devis` dans `public/index.php` récupère la demande, charge le bungalow, appelle la validation, contrôle la durée minimale et la disponibilité, puis calcule les prix et transmet le résultat à la vue. La route `POST /annuler/@id` délègue à `AnnulationReservation`, qui utilise `CalculAnnulation` et conserve la ligne avec le statut `ANNULEE`. La disponibilité R2 et les remises, taxes et acompte du niveau 2 sont la partie de la Personne B.
 
 ## Cas limites repérés (au moins 5)
 
@@ -46,6 +47,8 @@ La route `POST /devis` dans `public/index.php` récupère la demande, charge le 
 | 16 | R13 | Annulation 14, 7 ou 5 jours avant une arrivée hors haute saison | Appliquer respectivement 0 %, 30 % ou 70 % du net; calculer remboursement et reste dû. | Cas Rakoto de l'énoncé : pénalités 0, 136 800 et 319 200 Ar. |
 | 17 | R14 | Arrivée en haute saison, annulation 28, 13, 4 ou 3 jours avant | Appliquer respectivement 0 %, 70 %, 70 % ou 100 %; les seuils sont doublés. | Cas d'une arrivée le 10 août : montants de l'énoncé vérifiés, dont 1 020 600 Ar à 13 et 4 jours. |
 | 18 | R13 | Annulation le jour de l'arrivée | Considérer 0 jour avant et appliquer 100 %. | Calcul : net 456 000 Ar, versé 137 000 Ar, reste dû 319 000 Ar. |
+| 19 | Annulation | Réservation inconnue ou déjà annulée | Refuser sans modifier la base. | POST `/annuler` avec identifiant inconnu, puis deuxième tentative sur une annulation déjà enregistrée. |
+| 20 | Annulation | Annuler le jour du départ ou avec une date invalide | Refuser et laisser la réservation confirmée. | POST `/annuler` avec jour égal au départ ou date mal formée; état de la ligne contrôlé en base. |
 
 ## Table de décision de l'annulation
 
@@ -62,7 +65,7 @@ La route `POST /devis` dans `public/index.php` récupère la demande, charge le 
 2. Une arrivée le jour du départ est possible : un client quitte le bungalow le matin et le suivant arrive après le départ, sans partager la même nuit.
 3. À compléter lorsque la question correspondante sera abordée.
 4. À compléter lorsque la question correspondante sera abordée.
-5. À compléter lorsque la question correspondante sera abordée.
+5. Pour une arrivée le 14 juillet, qui n'est pas en haute saison, une annulation 13 jours avant donne 30 %. Pour une arrivée le 15 juillet, en haute saison, les seuils sont doublés : 13 jours tombe dans le palier 4 à 13 jours, donc la pénalité est de 70 %.
 6. À compléter lorsque la question correspondante sera abordée.
 7. À compléter lorsque la question correspondante sera abordée.
 

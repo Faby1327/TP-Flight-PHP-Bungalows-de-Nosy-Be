@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\AnnulationReservation;
 use Bungalows\Dates;
 use Bungalows\ValidationDemande;
 use Bungalows\Disponibilite;
@@ -156,8 +157,32 @@ Flight::route('POST /devis', function (): void {
     ]);
 });
 
+Flight::route('POST /annuler/@id', function (string $id): void {
+    $jour = jourDuFormulaire();
+    $db = Base::ouvrir();
+    $annulation = (new AnnulationReservation($db))->annuler((int) $id, $jour);
+
+    if (!$annulation['ok']) {
+        page(['jour' => $jour, 'message' => ['type' => 'erreur', 'texte' => $annulation['erreur']]]);
+        return;
+    }
+
+    $calcul = $annulation['calcul'];
+    $ar = static fn (int $montant): string => number_format($montant, 0, ',', ' ') . ' Ar';
+    page([
+        'jour' => $jour,
+        'message' => [
+            'type' => 'ok',
+            'texte' => 'Annulation enregistrée. Pénalité : '
+                . $ar($calcul['penalite'])
+                . ' (' . $calcul['pourcentage'] . ' %), remboursement : '
+                . $ar($calcul['remboursement'])
+                . ', reste dû : ' . $ar($calcul['reste_du']) . '.',
+        ],
+    ]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
 
 Flight::start();
