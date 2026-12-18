@@ -75,6 +75,8 @@ Répartissez-vous chaque niveau en deux parties indépendantes, puis relisez le 
 | 2 | Saisons, week-end, séjour minimal (R5 à R7) | Remises, taxe, acompte (R8 à R12) |
 | 3 | Annulation (R13, R14) | Réservation sûre (R9, R15) |
 
+Pour ce binôme, la Personne A est HERITIANA Liantsoa Fabrice (ETU004075) et prend en charge la validation de la demande (R1, R3, R4) au niveau 1. La Personne B est RAMAHARO Nomenjanahary Sandanirainy (ETU003917) et prend en charge la disponibilité (R2).
+
 Au niveau 2, B a besoin du prix des nuits écrit par A : convenez ensemble des noms des méthodes avant de commencer.
 
 ## 1.5 Journal de bord
