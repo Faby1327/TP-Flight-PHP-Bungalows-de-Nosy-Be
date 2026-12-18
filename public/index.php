@@ -13,6 +13,7 @@ use Bungalows\PrixNuits;
 use Bungalows\Remise;
 use Bungalows\SejourMinimal;
 use Bungalows\Reservation;
+use Bungalows\ProchaineArriveeLibre;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -33,6 +34,7 @@ function page(array $extra = []): void
         'saisie' => [],
         'resultat' => null,
         'message' => null,
+        'rechercheLibre' => null,
     ]);
 }
 
@@ -59,6 +61,33 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
+
+Flight::route('POST /prochaine-arrivee-libre', function (): void {
+    $form = Flight::request()->data;
+    $idBungalow = filter_var((string) $form->id_bungalow, FILTER_VALIDATE_INT);
+    $nombreNuits = filter_var((string) $form->nuits, FILTER_VALIDATE_INT);
+    $debutRecherche = (string) $form->date_recherche;
+    $resultat = [
+        'id_bungalow' => $idBungalow === false ? 0 : $idBungalow,
+        'nuits' => $nombreNuits === false ? 0 : $nombreNuits,
+        'date_recherche' => $debutRecherche,
+        'arrivee' => null,
+        'erreur' => null,
+    ];
+
+    if ($idBungalow === false || $nombreNuits === false || $nombreNuits < 1 || Dates::lire($debutRecherche) === null) {
+        $resultat['erreur'] = 'Saisissez un bungalow, une date valide et un nombre de nuits positif.';
+    } else {
+        try {
+            $resultat['arrivee'] = (new ProchaineArriveeLibre(Base::ouvrir()))
+                ->chercher($idBungalow, $nombreNuits, $debutRecherche);
+        } catch (\InvalidArgumentException $erreur) {
+            $resultat['erreur'] = $erreur->getMessage();
+        }
+    }
+
+    page(['rechercheLibre' => $resultat]);
+});
 
 Flight::route('POST /devis', function (): void {
     $d = demande();
