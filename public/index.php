@@ -5,6 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
+use Bungalows\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -52,8 +54,54 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
+Flight::route('POST /devis', function (): void {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+    $erreurs = [];
+
+    $arrivee = Dates::lire($saisie['arrivee']);
+    $depart = Dates::lire($saisie['depart']);
+    if ($arrivee === null || $depart === null) {
+        $erreurs[] = 'Les dates doivent être de vraies dates au format AAAA-MM-JJ.';
+    } elseif ($depart <= $arrivee) {
+        $erreurs[] = 'Le départ doit être strictement après l’arrivée.';
+    }
+
+    $db = Base::ouvrir();
+    $bungalow = $db->prepare('SELECT id FROM bungalow WHERE id = :id');
+    $bungalow->execute(['id' => $saisie['id_bungalow']]);
+    if ($bungalow->fetchColumn() === false) {
+        $erreurs[] = 'Le bungalow demandé n’existe pas.';
+    }
+
+    if ($erreurs !== []) {
+        page([
+            'saisie' => $saisie,
+            'jour' => $jour,
+            'resultat' => ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false],
+        ]);
+        return;
+    }
+
+    $disponible = (new Disponibilite($db))->estDisponible(
+        $saisie['id_bungalow'],
+        $saisie['arrivee'],
+        $saisie['depart']
+    );
+
+    page([
+        'saisie' => $saisie,
+        'jour' => $jour,
+        'resultat' => [
+            'erreurs' => $disponible ? [] : ['Le bungalow est déjà réservé ou fermé pour ces dates.'],
+            'lignes' => [['Disponibilité', $disponible ? 'Disponible (contrôle R2 uniquement)' : 'Indisponible']],
+            'detail' => [],
+            'reservable' => false,
+        ],
+    ]);
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 

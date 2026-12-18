@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RAMAHARO Nomenjanahary Sandanirainy
 **Numéro étudiant :** ETU3917
-**Binôme avec :** NOM Prénom (ETU4075)
+**Binôme avec :** HERITIANA Liantsoa Fabrice (ETU4075)
 
 ## Règle
 
@@ -20,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | 12h52 | claude |  | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 12h49 | Claude | creer la fonction nombreConflits | Gardée, à relire | Classe `Disponibilite` créée dans `src/` avec une requête SQL paramétrée | Essais SQLite : chevauchements, limites d'arrivée/départ, fermeture, réservation annulée et exclusion; syntaxe PHP vérifiée | À renseigner après le commit |
-| 2 | | | | | | | |
+| 2 | 13h05 | claude | corrige  route pour tester la disponibilité depuis le formulaire | Gardée, à relire | Route POST `/devis` ajoutée; vérifie les dates et le bungalow puis appelle `Disponibilite` | Essais HTTP avec `curl` : période libre, conflit de réservation, fermeture et date invalide; syntaxe PHP vérifiée | À renseigner après le commit |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
